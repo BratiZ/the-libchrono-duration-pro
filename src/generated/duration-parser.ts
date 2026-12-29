@@ -199,22 +199,20 @@ export class DurationParser extends Parser {
 			this.state,
 		);
 		this.enterRule(localctx, 2, DurationParser.RULE_durationExpression);
+		let _la: number;
 		try {
-			let _alt: number;
 			this.enterOuterAlt(localctx, 1);
 			this.state = 36;
 			this.durationTerm();
 			this.state = 40;
 			this._errHandler.sync(this);
-			_alt = this._interp.adaptivePredict(this._input, 1, this._ctx);
-			while (_alt !== 2 && _alt !== ATN.INVALID_ALT_NUMBER) {
-				if (_alt === 1) {
-					this.state = 37;
-					this.durationExpressionTail();
-				}
+			_la = this._input.LA(1);
+			while (_la === 1 || _la === 2) {
+				this.state = 37;
+				this.durationExpressionTail();
 				this.state = 42;
 				this._errHandler.sync(this);
-				_alt = this._interp.adaptivePredict(this._input, 1, this._ctx);
+				_la = this._input.LA(1);
 			}
 		} catch (re) {
 			if (re instanceof RecognitionException) {
@@ -247,7 +245,7 @@ export class DurationParser extends Parser {
 				this.consume();
 			}
 			this.state = 44;
-			this.durationExpression();
+			this.durationTerm();
 		} catch (re) {
 			if (re instanceof RecognitionException) {
 				localctx.exception = re;
@@ -679,8 +677,8 @@ export class DurationParser extends Parser {
 		3, 2, 1, 0, 32, 33, 5, 0, 0, 1, 33, 35, 1, 0, 0, 0, 34, 28, 1, 0, 0, 0, 34,
 		31, 1, 0, 0, 0, 35, 1, 1, 0, 0, 0, 36, 40, 3, 6, 3, 0, 37, 39, 3, 4, 2, 0,
 		38, 37, 1, 0, 0, 0, 39, 42, 1, 0, 0, 0, 40, 38, 1, 0, 0, 0, 40, 41, 1, 0, 0,
-		0, 41, 3, 1, 0, 0, 0, 42, 40, 1, 0, 0, 0, 43, 44, 7, 0, 0, 0, 44, 45, 3, 2,
-		1, 0, 45, 5, 1, 0, 0, 0, 46, 50, 3, 10, 5, 0, 47, 49, 3, 8, 4, 0, 48, 47, 1,
+		0, 41, 3, 1, 0, 0, 0, 42, 40, 1, 0, 0, 0, 43, 44, 7, 0, 0, 0, 44, 45, 3, 6,
+		3, 0, 45, 5, 1, 0, 0, 0, 46, 50, 3, 10, 5, 0, 47, 49, 3, 8, 4, 0, 48, 47, 1,
 		0, 0, 0, 49, 52, 1, 0, 0, 0, 50, 48, 1, 0, 0, 0, 50, 51, 1, 0, 0, 0, 51, 7,
 		1, 0, 0, 0, 52, 50, 1, 0, 0, 0, 53, 54, 7, 1, 0, 0, 54, 55, 3, 26, 13, 0,
 		55, 9, 1, 0, 0, 0, 56, 62, 3, 12, 6, 0, 57, 58, 5, 5, 0, 0, 58, 59, 3, 2, 1,

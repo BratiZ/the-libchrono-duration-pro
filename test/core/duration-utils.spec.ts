@@ -4,6 +4,53 @@ import type { Options } from '$core/types/options';
 
 describe('DurationUtils', () => {
 	describe('#parse', () => {
+		test('applies addition and subtraction left to right within each group', () => {
+			const hours = (input: string) => DurationUtils.parse(input).toHours();
+			expect(hours('10h - 2h - 3h')).toBe(5);
+			expect(hours('5h - 2h + 1h')).toBe(4);
+			expect(hours('10h - (2h - 3h)')).toBe(11);
+			expect(hours('10h - 2h * 3 + 1h')).toBe(5);
+		});
+
+		test('keeps fractional units when computing the timestamp', () => {
+			const result = DurationUtils.parse('1.5h');
+			expect(result.timestamp).toBe(5400000);
+			expect(result.toStringLiteral()).toBe('1h 30m');
+			expect(DurationUtils.parse('1.5m 0.25s').timestamp).toBe(90250);
+		});
+
+		test('keeps negative results consistent across parsing and subtraction', () => {
+			expect(DurationUtils.parse('2h - 3h').timestamp).toBe(-3600000);
+			const result = DurationUtils.parse('1h').sub(DurationUtils.parse('2h'));
+			expect(result.toHours()).toBe(-1);
+			expect(result.toStringLiteral()).toBe('-1h');
+			expect(result.toPlainDuration()).toEqual({
+				weeks: 0,
+				days: 0,
+				hours: -1,
+				minutes: 0,
+				seconds: 0,
+				millis: 0,
+			});
+		});
+
+		test('decomposes negative durations using the configured day and week', () => {
+			const options = {
+				daytime: { from: '08:00', to: '16:00' },
+				daysInWeek: 5,
+			};
+			const result = DurationUtils.parse('1h - 50.5h', options);
+			expect(result.timestamp).toBe(-49.5 * 3600000);
+			expect(result.toPlainDuration()).toEqual({
+				weeks: -1,
+				days: -1,
+				hours: -1,
+				minutes: -30,
+				seconds: 0,
+				millis: 0,
+			});
+		});
+
 		test('should parse string literal if literal is valid', () => {
 			const inputLiteral = '1w 2d';
 			const result = DurationUtils.parse(inputLiteral).toPlainDuration();
