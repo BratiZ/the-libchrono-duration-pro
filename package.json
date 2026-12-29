@@ -1,6 +1,6 @@
 {
 	"name": "@libchrono/duration",
-	"version": "1.0.5",
+	"version": "1.0.6",
 	"description": "Small library to handle durations parsing and displaying.",
 	"exports": {
 		".": {
@@ -15,7 +15,17 @@
 	"files": [
 		"dist/"
 	],
-	"author": "Damian Wileński",
+	"author": {
+    "name": "Damian Wileński",
+    "email": "wilenskid.dev@gmail.com",
+    "url": "https://wilenskid.pl"
+  },
+  "contributors": [
+    {
+      "name": "Ulysses-QC",
+      "url": "https://github.com/Ulysses-QC"
+    }
+  ],
 	"license": "MIT",
 	"repository": {
 		"url": "https://github.com/damianw27/libchrono-duration.git"
