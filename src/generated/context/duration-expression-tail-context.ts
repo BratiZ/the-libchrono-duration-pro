@@ -1,5 +1,5 @@
 import { ParserRuleContext, type TerminalNode } from 'antlr4';
-import { DurationExpressionContext } from '$generated/context/duration-expression-context';
+import { DurationTermContext } from '$generated/context/duration-term-context';
 import type { DurationListener } from '$generated/duration-listener';
 import { DurationParser } from '$generated/duration-parser';
 import type DurationVisitor from '$generated/duration-visitor';
@@ -14,11 +14,11 @@ export class DurationExpressionTailContext extends ParserRuleContext {
 		this.parser = parser;
 	}
 
-	public durationExpression(): DurationExpressionContext {
+	public durationTerm(): DurationTermContext {
 		return this.getTypedRuleContext(
-			DurationExpressionContext,
+			DurationTermContext,
 			0,
-		) as DurationExpressionContext;
+		) as DurationTermContext;
 	}
 
 	public ADD(): TerminalNode {

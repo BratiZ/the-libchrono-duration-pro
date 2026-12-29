@@ -9,11 +9,6 @@ import type { SecondsStatementContext } from '$generated/context/seconds-stateme
 import type { WeeksStatementContext } from '$generated/context/weeks-statement-context';
 import type { BaseOperand } from '$terms/types/base-operand';
 
-const digitRegExp = /\d+/g;
-
-const zeroSign = '0';
-const zeroValue = 0;
-
 export type DurationContext =
 	| WeeksStatementContext
 	| DaysStatementContext
@@ -39,10 +34,6 @@ export class DurationStatement implements BaseOperand {
 	};
 
 	private extractValue = (context: DurationContext | null): number => {
-		if (context === null) {
-			return zeroValue;
-		}
-
-		return parseFloat(context.getText().match(digitRegExp)?.[0] ?? zeroSign);
+		return context === null ? 0 : parseFloat(context.getText());
 	};
 }

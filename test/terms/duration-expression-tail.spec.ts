@@ -23,13 +23,13 @@ describe('DurationExpressionTail', () => {
 	});
 
 	describe('#apply', () => {
-		test('applies SUB operator and returns the difference of timestamp and expression solve result', () => {
+		test('applies SUB by subtracting the term from the timestamp', () => {
 			const context = antlrMocks.durationExpressionTailContextSubMock;
 			const result = DurationExpressionTail.of(context);
 			expect(result.apply(21577290200, opt)).toBe(20000000000);
 		});
 
-		test('applies ADD operator and returns the sum of timestamp and expression solve result', () => {
+		test('applies ADD by adding the term to the timestamp', () => {
 			const context = antlrMocks.durationExpressionTailContextAddMock;
 			const result = DurationExpressionTail.of(context);
 			expect(result.apply(100, opt)).toBe(1577290300);

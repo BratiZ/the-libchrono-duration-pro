@@ -11,7 +11,7 @@ durationExpression
   ;
 
 durationExpressionTail
-  : (ADD | SUB) durationExpression
+  : (ADD | SUB) durationTerm
   ;
 
 durationTerm

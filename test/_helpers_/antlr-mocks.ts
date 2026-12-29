@@ -96,19 +96,14 @@ export class AntlrMocks {
 		durationTermTail_list: () => [],
 	} as unknown as DurationTermContext;
 
-	public durationExpressionContext1Mock: DurationExpressionContext = {
-		durationTerm: () => this.durationTermContext1Mock,
-		durationExpressionTail_list: () => [],
-	} as unknown as DurationExpressionContext;
-
 	public durationExpressionTailContextAddMock: DurationExpressionTailContext = {
 		ADD: () => ExpressionOperator.ADD,
-		durationExpression: () => this.durationExpressionContext1Mock,
+		durationTerm: () => this.durationTermContext1Mock,
 	} as unknown as DurationExpressionTailContext;
 
 	public durationExpressionTailContextSubMock: DurationExpressionTailContext = {
 		ADD: () => null,
-		durationExpression: () => this.durationExpressionContext1Mock,
+		durationTerm: () => this.durationTermContext1Mock,
 	} as unknown as DurationExpressionTailContext;
 
 	public durationExpressionContextNoTailsMock: DurationExpressionContext = {

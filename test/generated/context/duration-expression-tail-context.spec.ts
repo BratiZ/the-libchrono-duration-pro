@@ -29,8 +29,8 @@ describe('DurationExpressionTailContext', () => {
 		expect(listener.exitDurationExpressionTail).toHaveBeenCalledWith(context);
 	});
 
-	test('should get duration expression', () => {
-		expect(context.durationExpression().getText()).toBe('1w');
+	test('should get duration term', () => {
+		expect(context.durationTerm().getText()).toBe('1w');
 	});
 
 	test('should get SUB token', () => {

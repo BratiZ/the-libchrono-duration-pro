@@ -9,6 +9,9 @@ const secondsInMinute = 60;
 const unitsOrder = ['w', 'd', 'h', 'm', 's', 'ms'];
 const durationLiteralSeparator = ' ';
 
+// Truncation and remainder can both produce -0 for negative timestamps.
+const normalizeZero = (value: number): number => (value === 0 ? 0 : value);
+
 const literalElementsMap: Record<string, string> = {
 	weeks: 'w',
 	days: 'd',
@@ -45,7 +48,7 @@ export class PlainDurationUtils {
 	 * @param {ParsedOptions} opt
 	 */
 	public static getWeeks = (timestamp: number, opt: ParsedOptions): number =>
-		Math.floor(timestamp / opt.weekLengthInMillis);
+		normalizeZero(Math.trunc(timestamp / opt.weekLengthInMillis));
 
 	/**
 	 * Method witch allows to extract days count from timestamp in number format.
@@ -55,7 +58,9 @@ export class PlainDurationUtils {
 	public static getDays = (timestamp: number, opt: ParsedOptions): number => {
 		const weeksTimestamp =
 			PlainDurationUtils.getWeeks(timestamp, opt) * opt.weekLengthInMillis;
-		return Math.floor((timestamp - weeksTimestamp) / opt.dayLengthInMillis);
+		return normalizeZero(
+			Math.trunc((timestamp - weeksTimestamp) / opt.dayLengthInMillis),
+		);
 	};
 
 	/**
@@ -64,28 +69,28 @@ export class PlainDurationUtils {
 	 * @param {ParsedOptions} opt
 	 */
 	public static getHours = (timestamp: number, opt: ParsedOptions): number =>
-		Math.floor(timestamp / millisInHour) % opt.hoursInDay;
+		normalizeZero(Math.trunc(timestamp / millisInHour) % opt.hoursInDay);
 
 	/**
 	 * Method witch allows to extract minutes count from timestamp in number format.
 	 * @param {number} timestamp - duration timestamp
 	 */
 	public static getMinutes = (timestamp: number): number =>
-		Math.floor(timestamp / millisInMinute) % minutesInHour;
+		normalizeZero(Math.trunc(timestamp / millisInMinute) % minutesInHour);
 
 	/**
 	 * Method witch allows to extract seconds count from timestamp in number format.
 	 * @param {number} timestamp - duration timestamp
 	 */
 	public static getSeconds = (timestamp: number): number =>
-		Math.floor(timestamp / millisInSecond) % secondsInMinute;
+		normalizeZero(Math.trunc(timestamp / millisInSecond) % secondsInMinute);
 
 	/**
 	 * Method witch allows to extract milliseconds count from timestamp in number format.
 	 * @param {number} timestamp - duration timestamp
 	 */
 	public static getMillis = (timestamp: number): number =>
-		timestamp % millisInSecond;
+		normalizeZero(timestamp % millisInSecond);
 
 	/**
 	 * Method witch allows to converts PlainDuration to timestamp in number format.
