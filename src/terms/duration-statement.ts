@@ -8,6 +8,9 @@ import type { MinutesStatementContext } from '$generated/context/minutes-stateme
 import type { SecondsStatementContext } from '$generated/context/seconds-statement-context';
 import type { WeeksStatementContext } from '$generated/context/weeks-statement-context';
 import type { BaseOperand } from '$terms/types/base-operand';
+import {DurationStatementUtils} from "$core/duration-statement-utils";
+
+const zeroValue = 0;
 
 export type DurationContext =
 	| WeeksStatementContext
@@ -34,6 +37,10 @@ export class DurationStatement implements BaseOperand {
 	};
 
 	private extractValue = (context: DurationContext | null): number => {
-		return context === null ? 0 : parseFloat(context.getText());
+    if (context === null) {
+      return zeroValue;
+    }
+
+    return DurationStatementUtils.parseText(context.getText());
 	};
 }

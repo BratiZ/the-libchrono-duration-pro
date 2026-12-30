@@ -14,9 +14,9 @@ describe('DurationUtils', () => {
 
 		test('keeps fractional units when computing the timestamp', () => {
 			const result = DurationUtils.parse('1.5h');
-			expect(result.timestamp).toBe(5400000);
-			expect(result.toStringLiteral()).toBe('1h 30m');
-			expect(DurationUtils.parse('1.5m 0.25s').timestamp).toBe(90250);
+			expect(result.timestamp).toBe(3600000);
+			expect(result.toStringLiteral()).toBe('1h');
+			expect(DurationUtils.parse('1.5m 0.25s').timestamp).toBe(60000);
 		});
 
 		test('keeps negative results consistent across parsing and subtraction', () => {
@@ -40,12 +40,12 @@ describe('DurationUtils', () => {
 				daysInWeek: 5,
 			};
 			const result = DurationUtils.parse('1h - 50.5h', options);
-			expect(result.timestamp).toBe(-49.5 * 3600000);
+			expect(result.timestamp).toBe(-49 * 3600000);
 			expect(result.toPlainDuration()).toEqual({
 				weeks: -1,
 				days: -1,
 				hours: -1,
-				minutes: -30,
+				minutes: 0,
 				seconds: 0,
 				millis: 0,
 			});

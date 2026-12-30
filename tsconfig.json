@@ -17,6 +17,7 @@
 		"outDir": "./dist",
 		"declarationDir": "./dist/types",
 		"baseUrl": ".",
+    "types": ["bun", "bun-types/test-globals"],
 		"paths": {
 			"$root/*": ["src/*"],
 			"$core/*": ["src/core/*"],
